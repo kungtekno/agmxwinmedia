@@ -115,20 +115,52 @@ def _find_n_column_bounds(row_rgba: Image.Image, n_cols: int) -> list[tuple[int,
     return bounds
 
 
-def _trim_to_main_content(rgba_img: Image.Image, pad: int = 4) -> Image.Image:
-    """Trim transparent borders cleanly while ignoring stray 1-3px border specks."""
-    alpha = np.array(rgba_img.split()[3]) > 35
-    row_sum = alpha.sum(axis=1)
-    col_sum = alpha.sum(axis=0)
-    ys = np.where(row_sum >= 4)[0]
-    xs = np.where(col_sum >= 4)[0]
-    if len(ys) == 0 or len(xs) == 0:
+def _keep_main_components(rgba_img: Image.Image, min_ratio: float = 0.08) -> Image.Image:
+    """Keep the main character silhouette (and large smear arcs >= min_ratio), dropping stray edge scraps."""
+    arr = np.array(rgba_img, dtype=np.uint8)
+    mask = arr[:, :, 3] > 35
+    h, w = mask.shape
+    labels = np.zeros((h, w), dtype=np.int32)
+    comp_sizes: dict[int, int] = {}
+    cur_label = 0
+
+    for y in range(h):
+        for x in range(w):
+            if mask[y, x] and labels[y, x] == 0:
+                cur_label += 1
+                q: deque[tuple[int, int]] = deque([(y, x)])
+                labels[y, x] = cur_label
+                size = 0
+                while q:
+                    cy, cx = q.popleft()
+                    size += 1
+                    for ny, nx in ((cy - 1, cx), (cy + 1, cx), (cy, cx - 1), (cy, cx + 1)):
+                        if 0 <= ny < h and 0 <= nx < w and mask[ny, nx] and labels[ny, nx] == 0:
+                            labels[ny, nx] = cur_label
+                            q.append((ny, nx))
+                comp_sizes[cur_label] = size
+
+    if not comp_sizes:
         return rgba_img
+    max_sz = max(comp_sizes.values())
+    keep_labels = {lbl for lbl, sz in comp_sizes.items() if sz >= max_sz * min_ratio}
+    keep_mask = np.isin(labels, list(keep_labels))
+    arr[~keep_mask, 3] = 0
+    return Image.fromarray(arr, mode="RGBA")
+
+
+def _trim_to_main_content(rgba_img: Image.Image, pad: int = 4) -> Image.Image:
+    """Drop disconnected border scraps and trim tightly around the main sprite."""
+    cleaned = _keep_main_components(rgba_img, min_ratio=0.08)
+    alpha = np.array(cleaned.split()[3]) > 35
+    ys, xs = np.where(alpha)
+    if len(ys) == 0 or len(xs) == 0:
+        return cleaned
     y0 = max(0, int(ys.min()) - pad)
-    y1 = min(rgba_img.height, int(ys.max()) + pad + 1)
+    y1 = min(cleaned.height, int(ys.max()) + pad + 1)
     x0 = max(0, int(xs.min()) - pad)
-    x1 = min(rgba_img.width, int(xs.max()) + pad + 1)
-    return rgba_img.crop((x0, y0, x1, y1))
+    x1 = min(cleaned.width, int(xs.max()) + pad + 1)
+    return cleaned.crop((x0, y0, x1, y1))
 
 
 def _strip_bottom_text_label(cell_rgba: Image.Image) -> Image.Image:

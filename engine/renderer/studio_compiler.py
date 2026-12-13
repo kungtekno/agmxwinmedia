@@ -143,6 +143,7 @@ def _camera_crop_and_scale(
     shot_dur: float,
     out_w: int,
     out_h: int,
+    blur_cache: dict[str, Image.Image] | None = None,
 ) -> Image.Image:
     """Single-source dual-camera framing from 1920x1080 studio master stage (zero letterbox bars!)."""
     progress = min(1.0, max(0.0, local_t / max(0.01, shot_dur)))
@@ -169,22 +170,22 @@ def _camera_crop_and_scale(
         x0 = max(0.0, min(sw - cw, cx - cw * 0.5))
         y0 = max(0.0, min(sh - ch, cy - ch * 0.5))
         cropped = stage_16x9.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch)))
-        return cropped.resize((out_w, out_h), Image.Resampling.LANCZOS)
+        return cropped.resize((out_w, out_h), Image.Resampling.BILINEAR)
 
-    # 9:16 framing (out_w=1080, out_h=1920):
-    # For cutaways, compose a clean full-bleed blurred backdrop + sharp centered 16:9 cutaway window
-    # (gives crisp full readability of wide banner + cubicles with ZERO black bars!)
     if shot.shot_size == "cutaway" or shot.framing_9x16_mode == "cutaway_full":
-        # Full-bleed atmospheric backdrop from zoomed center of the same studio art
-        bg_crop_w = int(sh * (9.0 / 16.0))
-        bx0 = (sw - bg_crop_w) // 2
-        backdrop = stage_16x9.crop((bx0, 0, bx0 + bg_crop_w, sh)).resize((out_w, out_h), Image.Resampling.BILINEAR)
-        backdrop = backdrop.filter(ImageFilter.GaussianBlur(radius=14))
-        # Slight darken for crisp focal pop
-        dark_overlay = Image.new("RGBA", (out_w, out_h), (18, 18, 24, 95))
-        backdrop.alpha_composite(dark_overlay)
+        cache_key = f"{shot.background_asset_id}:{out_w}x{out_h}"
+        if blur_cache is not None and cache_key in blur_cache:
+            backdrop = blur_cache[cache_key].copy()
+        else:
+            bg_crop_w = int(sh * (9.0 / 16.0))
+            bx0 = (sw - bg_crop_w) // 2
+            backdrop = stage_16x9.crop((bx0, 0, bx0 + bg_crop_w, sh)).resize((out_w, out_h), Image.Resampling.BILINEAR)
+            backdrop = backdrop.filter(ImageFilter.GaussianBlur(radius=14))
+            dark_overlay = Image.new("RGBA", (out_w, out_h), (18, 18, 24, 95))
+            backdrop.alpha_composite(dark_overlay)
+            if blur_cache is not None:
+                blur_cache[cache_key] = backdrop.copy()
 
-        # Sharp zoomed panoramic frame centered in the upper-middle safe zone
         zoom = 1.04 + 0.06 * progress
         cw = int(sw / zoom)
         ch = int(sh / zoom)
@@ -193,8 +194,7 @@ def _camera_crop_and_scale(
         panel = stage_16x9.crop((cx0, cy0, cx0 + cw, cy0 + ch))
         panel_h = int(out_w * (9.0 / 16.0) * 1.18)
         panel_w = int(panel_h * (16.0 / 9.0))
-        panel_resized = panel.resize((panel_w, panel_h), Image.Resampling.LANCZOS)
-        # Center crop width to out_w so it fills edge-to-edge horizontally
+        panel_resized = panel.resize((panel_w, panel_h), Image.Resampling.BILINEAR)
         px0 = (panel_w - out_w) // 2
         panel_edge = panel_resized.crop((px0, 0, px0 + out_w, panel_h))
         backdrop.paste(panel_edge, (0, int(out_h * 0.23)))
@@ -221,7 +221,7 @@ def _camera_crop_and_scale(
     # Bias slightly upward so character head sits cleanly inside 9:16 HUD safe-zone
     y0 = max(0.0, min(sh - ch, (sh * 0.48) - ch * 0.5))
     cropped = stage_16x9.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch)))
-    return cropped.resize((out_w, out_h), Image.Resampling.LANCZOS)
+    return cropped.resize((out_w, out_h), Image.Resampling.BILINEAR)
 
 
 def _deterministic_boil_jitter(seed: str, frame_idx: int, cadence: int = 2, amp: int = 1) -> tuple[int, int]:
@@ -303,6 +303,7 @@ def render_studio_episode_aspect(
         "char_vance": {"pose": "holding_clipboard", "expr": "polite_smile"},
         "char_marv": {"pose": "holding_document", "expr": "neutral"},
     }
+    blur_cache: dict[str, Image.Image] = {}
 
     try:
         for f_idx in range(total_frames):
@@ -345,7 +346,6 @@ def render_studio_episode_aspect(
                         and bool(shot.smear_transition)
                         and local_base_frame in (0, 1)
                     )
-                    # Natural blink on non-shocked frames
                     period = 82 if actor_id == "char_vance" else 72
                     blink_now = (
                         (not animatic_mode)
@@ -364,7 +364,6 @@ def render_studio_episode_aspect(
                         smear_now=smear_now,
                     )
 
-                    # Classic overshoot + subtle speaking energy bounce (on 2s!)
                     sx, sy = 1.0, 1.0
                     if is_active and not animatic_mode:
                         if local_base_frame in (2, 3):
@@ -372,7 +371,6 @@ def render_studio_episode_aspect(
                         elif local_base_frame == 4:
                             sx, sy = 1.02, 0.99
                         elif vis != "X":
-                            # Subtle 2s vocal emphasis pulse
                             pulse = math.sin((base_f_idx // 2) * 1.1) * 0.015
                             sx, sy = 1.0 - pulse * 0.5, 1.0 + pulse
 
@@ -406,12 +404,12 @@ def render_studio_episode_aspect(
                         jitter_xy=jit,
                     )
 
-                # Composite foreground HR & POLICY desk cleanly IN FRONT of both characters!
                 if bg_entry.get("fg") is not None:
                     stage.alpha_composite(bg_entry["fg"])  # type: ignore[arg-type]
 
-            # Virtual camera crop & scale to target aspect (9:16 or 16:9)
-            frame_rgba = _camera_crop_and_scale(stage, shot, aspect, local_t, shot_dur, width, height)
+            frame_rgba = _camera_crop_and_scale(
+                stage, shot, aspect, local_t, shot_dur, width, height, blur_cache=blur_cache
+            )
 
             # Overlay crisp HUD safe-zone captions & E-E-A-T citation via PyCairo
             # Convert RGBA PIL -> BGRA buffer for Cairo ImageSurface

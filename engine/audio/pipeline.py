@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import math
 import subprocess
@@ -16,10 +17,30 @@ from engine.schemas.episode import ApprovedScript, StoryboardXSheet
 SAMPLE_RATE = 48000
 
 VOICE_PROFILES = {
-    # Dry, measured lower-pitched bureaucrat
-    "char_vance": {"voice": "en-us", "pitch": "36", "speed": "148"},
+    # Dry, measured lower-pitched bureaucrat (espeak fallback + Gemini 3.8 Flash TTS)
+    "char_vance": {
+        "voice": "en-us",
+        "pitch": "36",
+        "speed": "148",
+        "gemini_voice": "Charon",
+        "default_style": "calm, dry, deadpan American corporate HR manager",
+    },
     # Slightly brighter, expressive everyday American
-    "char_marv": {"voice": "en-us+m3", "pitch": "56", "speed": "162"},
+    "char_marv": {
+        "voice": "en-us+m3",
+        "pitch": "56",
+        "speed": "162",
+        "gemini_voice": "Puck",
+        "default_style": "relatable, slightly confused everyday American guy in his early 30s",
+    },
+}
+
+BEAT_ACTING_STYLES = {
+    "b1_hook_premise": "awkwardly polite and slightly confused everyday American coworker",
+    "b2_hr_check": "calm, matter-of-fact, dry deadpan corporate HR voice",
+    "b3_marv_cutaway": "incredulous and mildly exasperated everyday American guy",
+    "b4_vance_twist": "smooth, overly polite, smug corporate HR spin",
+    "b6_payoff_callback": "cheerfully corporate, enthusiastic yet hilariously tone-deaf HR manager",
 }
 
 
@@ -49,6 +70,116 @@ def _write_wav_stereo_int16(path: Path, mono: np.ndarray, sr: int = SAMPLE_RATE)
         wf.writeframes(stereo.tobytes())
 
 
+def _synthesize_line_gemini_treg(
+    actor_id: str,
+    beat_id: str,
+    text: str,
+    out_wav: Path,
+    episode_id: str,
+    brand_id: str,
+    cost_ledger_path: Path | None = None,
+) -> tuple[np.ndarray, float]:
+    """Synthesize natural US English acting dialogue via Google Gemini 3.8 Flash TTS on treg.to."""
+    from pipelines.treg_client import TregClient
+
+    prof = VOICE_PROFILES.get(actor_id, VOICE_PROFILES["char_marv"])
+    style = BEAT_ACTING_STYLES.get(beat_id, prof["default_style"])
+
+    client = TregClient(timeout_sec=60)
+    res = client.call(
+        endpoint_id="google-ai.voice-gen.gemini-3-8-flash-tts",
+        method="POST",
+        query={"model": "gemini-3.8-flash-tts"},
+        body={
+            "contents": [
+                {
+                    "parts": [
+                        {
+                            "text": text,
+                            "speechMetadata": {"style": style},
+                        }
+                    ]
+                }
+            ],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {
+                    "voiceConfig": {
+                        "prebuiltVoiceConfig": {"voiceName": prof["gemini_voice"]}
+                    }
+                },
+            },
+        },
+        estimated_cost_usd=0.01,
+        max_cost_usd=0.06,
+        cost_ledger_path=cost_ledger_path,
+        brand_id=brand_id,
+        episode_id=episode_id,
+        stage="T3_AUDIO_TTS",
+    )
+
+    body = res.get("body", res)
+    # If treg paged/spooled the base64 payload, fetch all pages via call_result
+    if not isinstance(body, dict) or "candidates" not in body:
+        call_id = res.get("call_id")
+        if call_id:
+            full_text_parts: list[str] = []
+            offset = 0
+            while True:
+                page = client._tool_call("call_result", {"call_id": call_id, "offset": offset, "max_chars": 200000})
+                chunk = page.get("body_text") or ""
+                if chunk:
+                    full_text_parts.append(chunk)
+                nxt = page.get("page", {}).get("next_offset") if isinstance(page.get("page"), dict) else None
+                if not nxt or nxt <= offset:
+                    break
+                offset = int(nxt)
+            if full_text_parts:
+                body = json.loads("".join(full_text_parts))
+
+    candidates = body.get("candidates", []) if isinstance(body, dict) else []
+    if not candidates:
+        raise RuntimeError(f"Gemini TTS returned no candidates for '{beat_id}': {str(res)[:400]}")
+
+    parts = candidates[0].get("content", {}).get("parts", [])
+    b64_data = None
+    mime_type = "audio/wav"
+    for p in parts:
+        inline = p.get("inlineData") or p.get("inline_data")
+        if inline and inline.get("data"):
+            b64_data = inline["data"]
+            mime_type = inline.get("mimeType") or inline.get("mime_type") or "audio/wav"
+            break
+    if not b64_data:
+        raise RuntimeError(f"Gemini TTS missing inlineData audio for '{beat_id}'.")
+
+    raw_bytes = base64.b64decode(b64_data)
+    raw_path = out_wav.with_suffix(".gemini.raw")
+    raw_path.write_bytes(raw_bytes)
+
+    # Detect raw L16 PCM vs WAV container cleanly
+    is_riff = raw_bytes[:4] == b"RIFF"
+    if is_riff:
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-i", str(raw_path),
+            "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le",
+            str(out_wav),
+        ]
+    else:
+        cmd = [
+            "ffmpeg", "-y", "-loglevel", "error",
+            "-f", "s16le", "-ar", "24000", "-ac", "1",
+            "-i", str(raw_path),
+            "-ar", str(SAMPLE_RATE), "-ac", "1", "-c:a", "pcm_s16le",
+            str(out_wav),
+        ]
+    subprocess.run(cmd, check=True)
+    raw_path.unlink(missing_ok=True)
+    cost = float(res.get("cost_usd") or 0.0)
+    return _read_wav_mono_float(out_wav), cost
+
+
 def _synthesize_line_wav(actor_id: str, text: str, out_wav: Path) -> np.ndarray:
     prof = VOICE_PROFILES.get(actor_id, VOICE_PROFILES["char_marv"])
     raw_wav = out_wav.with_suffix(".raw.wav")
@@ -63,7 +194,6 @@ def _synthesize_line_wav(actor_id: str, text: str, out_wav: Path) -> np.ndarray:
         ],
         check=True,
     )
-    # Resample cleanly to 48kHz mono PCM
     subprocess.run(
         [
             "ffmpeg", "-y", "-loglevel", "error",
@@ -149,6 +279,9 @@ def build_episode_audio_and_visemes(
     storyboard: StoryboardXSheet,
     scratch_dir: Path,
     viseme_lead_frames: int = 2,
+    tts_provider: str = "espeak",
+    cost_ledger_path: Path | None = None,
+    reuse_cached_tts: bool = False,
 ) -> tuple[StoryboardXSheet, Path, Path]:
     """Synthesize dialogue + SFX, fit shot durations accurately, generate 2-frame-lead visemes, master to -14 LUFS."""
     audio_dir = scratch_dir / "audio"
@@ -163,7 +296,20 @@ def build_episode_audio_and_visemes(
     for beat in script.beats:
         if beat.dialogue.strip() and beat.speaker_id:
             line_wav = audio_dir / f"{beat.beat_id}.wav"
-            samples = _synthesize_line_wav(beat.speaker_id, beat.dialogue, line_wav)
+            if reuse_cached_tts and line_wav.exists() and line_wav.stat().st_size > 1000:
+                samples = _read_wav_mono_float(line_wav)
+            elif tts_provider == "gemini_treg":
+                samples, _cost = _synthesize_line_gemini_treg(
+                    actor_id=beat.speaker_id,
+                    beat_id=beat.beat_id,
+                    text=beat.dialogue,
+                    out_wav=line_wav,
+                    episode_id=script.episode_id,
+                    brand_id=script.brand_id,
+                    cost_ledger_path=cost_ledger_path,
+                )
+            else:
+                samples = _synthesize_line_wav(beat.speaker_id, beat.dialogue, line_wav)
             beat_clips[beat.beat_id] = samples
             natural_dur = len(samples) / float(SAMPLE_RATE) + 0.30 + beat.pause_after_sec
             beat_durations[beat.beat_id] = max(1.6, round(natural_dur, 2))
@@ -187,14 +333,13 @@ def build_episode_audio_and_visemes(
 
     # 3. Mix dialogue + subtle office room tone + procedural SFX
     rng = np.random.default_rng(101)
-    mix = (rng.normal(0.0, 0.0022, total_samples)).astype(np.float32)  # Subtle organic room tone
+    mix = (rng.normal(0.0, 0.0022, total_samples)).astype(np.float32)
     viseme_frames: list[dict[str, str]] = [{} for _ in range(total_frames)]
 
     for shot in retimed_sb.shots:
         beat = beat_map.get(shot.beat_id)
         shot_start_sample = int(shot.start_sec * SAMPLE_RATE)
 
-        # Mix SFX cues
         for sfx_id in shot.sfx_asset_ids:
             sfx_dur = min(1.8, shot.end_sec - shot.start_sec)
             sfx_wave = _generate_procedural_sfx(sfx_id, dur_sec=max(0.35, sfx_dur))
@@ -207,7 +352,6 @@ def build_episode_audio_and_visemes(
             end_idx = min(total_samples, onset + len(clip))
             mix[onset:end_idx] += clip[: end_idx - onset] * 0.92
 
-            # Compute frame-accurate energy-gated Preston Blair visemes shifted `viseme_lead_frames` AHEAD!
             vis_seq = _text_to_viseme_sequence(beat.dialogue)
             clip_frames = int(math.ceil(len(clip) / float(SAMPLE_RATE) * fps))
             onset_frame = int((onset / float(SAMPLE_RATE)) * fps)
@@ -225,15 +369,14 @@ def build_episode_audio_and_visemes(
                     else:
                         viseme_frames[target_f][beat.speaker_id] = "X"
 
-    # 4. Write raw mix then master with FFmpeg EBU R128 two-pass loudnorm to exact -14.0 LUFS / -1.5 dBTP
+    # 4. Write raw mix then master with FFmpeg EBU R128 two-pass loudnorm (-14.0 LUFS / -2.0 dBTP AAC headroom)
     raw_mix_wav = audio_dir / "raw_mix.wav"
     master_wav = audio_dir / "master_lufs14.wav"
     _write_wav_stereo_int16(raw_mix_wav, mix, SAMPLE_RATE)
 
-    # Pass 1: measure loudness statistics
     measure_cmd = [
         "ffmpeg", "-y", "-i", str(raw_mix_wav),
-        "-af", "loudnorm=I=-14.0:TP=-1.5:LRA=11:print_format=json",
+        "-af", "loudnorm=I=-14.0:TP=-2.0:LRA=11:print_format=json",
         "-f", "null", "-",
     ]
     p1 = subprocess.run(measure_cmd, capture_output=True, text=True, check=True)
@@ -242,9 +385,8 @@ def build_episode_audio_and_visemes(
     json_end = stderr.rfind("}") + 1
     stats = json.loads(stderr[json_start:json_end])
 
-    # Pass 2: linear EBU R128 mastering to exact -14.0 LUFS
     norm_filter = (
-        f"loudnorm=I=-14.0:TP=-1.5:LRA=11:linear=true:"
+        f"loudnorm=I=-14.0:TP=-2.0:LRA=11:linear=true:"
         f"measured_I={stats['input_i']}:measured_TP={stats['input_tp']}:"
         f"measured_LRA={stats['input_lra']}:measured_thresh={stats['input_thresh']}:"
         f"offset={stats['target_offset']}"

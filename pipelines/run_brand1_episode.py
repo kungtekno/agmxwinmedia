@@ -41,7 +41,11 @@ from pipelines.drive_sync import LocalDirectoryDriveBackend, archive_episode_bun
 from pipelines.state_machine import PipelineStateMachine  # noqa: E402
 
 
-def run_brand1_episode(episode_id: str = "ep_0001_forgot_layoff") -> dict[str, object]:
+def run_brand1_episode(
+    episode_id: str = "ep_0001_forgot_layoff",
+    tts_provider: str = "gemini_treg",
+    reuse_cached_tts: bool = False,
+) -> dict[str, object]:
     t0 = time.monotonic()
     brand_id = "mxwin_us_01"
     brand_dir = REPO_ROOT / "brands" / brand_id
@@ -82,12 +86,15 @@ def run_brand1_episode(episode_id: str = "ep_0001_forgot_layoff") -> dict[str, o
     )
     assert ok, msg
 
-    # T3 Audio + 2-frame-lead Preston Blair Visemes + -14 LUFS mastering
+    # T3 Audio (Gemini 3.8 Flash TTS via treg.to OR espeak) + 2-frame-lead Visemes + -14 LUFS mastering
     retimed_sb, master_wav, visemes_path = build_episode_audio_and_visemes(
         script=script,
         storyboard=storyboard,
         scratch_dir=scratch_dir,
         viseme_lead_frames=style_pack.timing.viseme_lead_frames,
+        tts_provider=tts_provider,
+        cost_ledger_path=cost_ledger,
+        reuse_cached_tts=reuse_cached_tts,
     )
     visemes_data = json.loads(visemes_path.read_text(encoding="utf-8"))
 
@@ -153,6 +160,16 @@ def run_brand1_episode(episode_id: str = "ep_0001_forgot_layoff") -> dict[str, o
         )
     )
 
+    voice_asset_id = (
+        "voice/google_gemini_3_8_flash_tts" if tts_provider == "gemini_treg" else "voice/espeak_ng_smoke"
+    )
+    voice_provider = (
+        "treg:google-ai.voice-gen.gemini-3-8-flash-tts" if tts_provider == "gemini_treg" else "espeak-ng-gpl"
+    )
+    voice_license = (
+        "LIC-GOOGLE-AI-COMMERCIAL-TTS" if tts_provider == "gemini_treg" else "LIC-OPEN-ESPEAK-NG"
+    )
+
     prov_path = scratch_dir / "provenance.json"
     prov = ProvenanceManifest(
         episode_id=brief.episode_id,
@@ -169,10 +186,10 @@ def run_brand1_episode(episode_id: str = "ep_0001_forgot_layoff") -> dict[str, o
                 is_third_party_voice_clone=False,
             ),
             ProvenanceAsset(
-                asset_id="voice/espeak_ng_smoke",
+                asset_id=voice_asset_id,
                 asset_type="voice",
-                provider="espeak-ng-gpl",
-                license_id="LIC-OPEN-ESPEAK-NG",
+                provider=voice_provider,
+                license_id=voice_license,
                 sha256=sha256_file(master_wav),
                 is_third_party_voice_clone=False,
             ),
@@ -249,6 +266,7 @@ def run_brand1_episode(episode_id: str = "ep_0001_forgot_layoff") -> dict[str, o
     summary = {
         "episode_id": brief.episode_id,
         "brand_id": brief.brand_id,
+        "tts_provider": tts_provider,
         "duration_sec": retimed_sb.shots[-1].end_sec,
         "frames_per_aspect": out_9.frame_count,
         "elapsed_sec": round(time.monotonic() - t0, 2),
@@ -261,6 +279,7 @@ def run_brand1_episode(episode_id: str = "ep_0001_forgot_layoff") -> dict[str, o
         "true_peak_dbtp": qc_report.true_peak_dbtp,
         "safe_zone_collisions": qc_report.safe_zone_collisions,
         "structural_entropy": qc_report.structural_entropy_score,
+        "episode_cost_usd": sm.get_episode_spend_usd(brief.episode_id),
         "drive_archived_files": len(receipt.entries),
         "verify_before_prune": prune_msg,
         "final_state": sm.get_episode(brief.episode_id).stage,
@@ -270,4 +289,15 @@ def run_brand1_episode(episode_id: str = "ep_0001_forgot_layoff") -> dict[str, o
 
 
 if __name__ == "__main__":
-    run_brand1_episode()
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Run Brand #1 studio episode end-to-end")
+    parser.add_argument("--episode-id", default="ep_0001_forgot_layoff")
+    parser.add_argument("--tts", choices=["gemini_treg", "espeak"], default="gemini_treg")
+    parser.add_argument("--reuse-audio", action="store_true")
+    args = parser.parse_args()
+    run_brand1_episode(
+        episode_id=args.episode_id,
+        tts_provider=args.tts,
+        reuse_cached_tts=args.reuse_audio,
+    )
