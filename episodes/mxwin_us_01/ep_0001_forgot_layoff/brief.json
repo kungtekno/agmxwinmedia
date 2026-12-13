@@ -1,0 +1,34 @@
+{
+  "episode_id": "ep_0001_forgot_layoff",
+  "brand_id": "mxwin_us_01",
+  "niche_cluster": "us_workplace_corporate_comedy",
+  "outlier_score_ref": 12.4,
+  "target_formats": ["9:16", "16:9"],
+  "target_duration_sec": 30,
+  "intent_contract": {
+    "viewer_state_before": "US white-collar worker scrolling after a stressful week of corporate layoff rumors and bloated HR jargon.",
+    "core_promise_0_3s": "Discover what happens when a loyal employee realizes HR accidentally forgot to lay him off with his entire team.",
+    "emotional_or_cognitive_shift": "Hilarious catharsis over corporate incompetence and HR spin, with instant desire to send to coworkers.",
+    "payoff_proof": "Cutaway reveals the abandoned Q3 restructuring floor before HR flips his accident into an unpaid triple-workload promotion.",
+    "share_trigger": "Workers DM this to teammates saying 'this is literally our department right now'.",
+    "comment_trigger": "Viewers share real stories of corporate layoff glitches, ghost jobs, or surviving a team reorg."
+  },
+  "evidence_cards": [
+    {
+      "source_id": "src_reddit_rjobs_layoff",
+      "source_type": "us_community_friction",
+      "source_url": "https://www.reddit.com/r/jobs/comments/1pjb53j/i_think_my_job_forgot_to_lay_me_off/",
+      "captured_date": "2026-12-10",
+      "specific_fact_or_observation": "Viral r/jobs thread (33,127 upvotes, 3,649 comments): employee discovers their entire team was laid off during restructuring while payroll kept paying them undisturbed.",
+      "citation_label": "Source: r/jobs (33.1K upvotes)"
+    },
+    {
+      "source_id": "src_reddit_rjobs_apps",
+      "source_type": "us_community_friction",
+      "source_url": "https://www.reddit.com/r/jobs/",
+      "captured_date": "2026-12-11",
+      "specific_fact_or_observation": "US white-collar workers report submitting 1,600+ applications in 2026 while surviving employees absorb triple workloads without raises.",
+      "citation_label": "Source: US Job Market 2026"
+    }
+  ]
+}

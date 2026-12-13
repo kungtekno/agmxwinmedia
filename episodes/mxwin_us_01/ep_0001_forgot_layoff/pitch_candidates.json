@@ -1,0 +1,36 @@
+{
+  "episode_id": "ep_0001_forgot_layoff",
+  "candidates": [
+    {
+      "pitch_id": "pitch_01_hr_synergy_flip",
+      "angle_summary": "Marv politely checks in with HR because his entire department vanished three months ago. Agent Vance realizes HR forgot to lay him off — then flips the error into making Marv do four people's jobs for zero raise.",
+      "hook_0_3s": "Hey HR, I think you accidentally forgot to lay me off three months ago.",
+      "escalation_chain": [
+        "Therefore Vance checks his clipboard and confirms Marv's whole department was eliminated in Q3.",
+        "But instead of apologizing, Vance pivots into corporate HR spin.",
+        "Therefore cutaway shows the completely abandoned Q3 Synergy Restructuring floor with only Marv's desk lit."
+      ],
+      "payoff_line": "Congrats! You are now Senior Vice President of all four eliminated roles — same salary!",
+      "critic_verdict": "SELECTED",
+      "critic_reason": "Rooted in 33.1K-upvote real US friction, razor-sharp But/Therefore escalation, hilarious visual cutaway, and maximum coworker share currency."
+    },
+    {
+      "pitch_id": "pitch_02_layoff_stats_lecture",
+      "angle_summary": "Narrator reads 2026 US layoff percentages over graphs for 45 seconds.",
+      "hook_0_3s": "Tech layoffs are rising again in 2026.",
+      "escalation_chain": ["First chart shows Q1", "Second chart shows Q2"],
+      "payoff_line": "Update your resume today.",
+      "critic_verdict": "KILLED",
+      "critic_reason": "Dry radio lecture; fails Silent-Watch visual test and low share trigger."
+    },
+    {
+      "pitch_id": "pitch_03_marv_quits_angry",
+      "angle_summary": "Marv yells at his boss and storms out of the building.",
+      "hook_0_3s": "I quit this terrible company!",
+      "escalation_chain": ["And then he packs his box", "And then he walks out"],
+      "payoff_line": "Never work for bad bosses.",
+      "critic_verdict": "KILLED",
+      "critic_reason": "Predictable cliché, 'and then' structure, no ironic subversion payoff."
+    }
+  ]
+}

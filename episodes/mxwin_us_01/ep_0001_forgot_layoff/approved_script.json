@@ -1,0 +1,69 @@
+{
+  "episode_id": "ep_0001_forgot_layoff",
+  "brand_id": "mxwin_us_01",
+  "winning_pitch_id": "pitch_01_hr_synergy_flip",
+  "narrative_pack_id": "us_money_work_satire_v1",
+  "critic_approved": true,
+  "beats": [
+    {
+      "beat_id": "b1_hook_premise",
+      "slot_id": "hook_premise",
+      "logic_link": "IN_MEDIA_RES",
+      "speaker_id": "char_marv",
+      "dialogue": "Quick question. Did HR accidentally forget to lay me off three months ago?",
+      "has_factual_claim": true,
+      "source_ids": ["src_reddit_rjobs_layoff"],
+      "pause_after_sec": 0.15
+    },
+    {
+      "beat_id": "b2_hr_check",
+      "slot_id": "reasonable_escalation",
+      "logic_link": "THEREFORE",
+      "speaker_id": "char_vance",
+      "dialogue": "Let me check. Oh, wow. We eliminated your entire department back in September.",
+      "has_factual_claim": false,
+      "source_ids": [],
+      "pause_after_sec": 0.15
+    },
+    {
+      "beat_id": "b3_marv_cutaway",
+      "slot_id": "visual_literalization",
+      "logic_link": "VISUAL_METAPHOR",
+      "speaker_id": "char_marv",
+      "dialogue": "Yeah! I have been sitting alone on an empty floor answering emails from nobody while direct deposit kept hitting.",
+      "has_factual_claim": false,
+      "source_ids": [],
+      "pause_after_sec": 0.15
+    },
+    {
+      "beat_id": "b4_vance_twist",
+      "slot_id": "bureaucratic_twist",
+      "logic_link": "BUT",
+      "speaker_id": "char_vance",
+      "dialogue": "Do not worry, Marv. We never make mistakes. You just survived our stealth loyalty test.",
+      "has_factual_claim": false,
+      "source_ids": [],
+      "pause_after_sec": 0.10
+    },
+    {
+      "beat_id": "b5_comedy_pause",
+      "slot_id": "comedy_pause",
+      "logic_link": "TIMING_BEAT",
+      "speaker_id": null,
+      "dialogue": "",
+      "has_factual_claim": false,
+      "source_ids": [],
+      "pause_after_sec": 0.85
+    },
+    {
+      "beat_id": "b6_payoff_callback",
+      "slot_id": "receipt_punchline_callback",
+      "logic_link": "SUBVERSION_CALLBACK",
+      "speaker_id": "char_vance",
+      "dialogue": "Congrats! You now inherit all four eliminated jobs, a fancy title, and zero percent extra pay!",
+      "has_factual_claim": true,
+      "source_ids": ["src_reddit_rjobs_apps"],
+      "pause_after_sec": 0.45
+    }
+  ]
+}
