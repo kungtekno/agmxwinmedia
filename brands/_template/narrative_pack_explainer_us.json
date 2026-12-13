@@ -1,0 +1,47 @@
+{
+  "narrative_pack_id": "explainer_eeat_us",
+  "niche": "US Finance, Tech & Business Edutainment",
+  "framework_name": "Counter-Intuitive Hook -> But/Therefore Tension -> Visual Metaphor -> Primary Receipt -> Actionable Takeaway",
+  "max_visual_interrupt_sec_9x16": 3.5,
+  "max_visual_interrupt_sec_16x9": 7.0,
+  "require_but_therefore_causality": true,
+  "require_animatic_silent_watch_test": true,
+  "require_animatic_audio_only_test": true,
+  "beats": [
+    {
+      "slot_id": "counter_intuitive_hook",
+      "role": "Lead with verified surprising cost, mechanic, or hidden number",
+      "required_logic_link": "IN_MEDIA_RES",
+      "target_duration_sec": [2.0, 4.0],
+      "shot_guidance": "Bold visual prop + clear safe-zone numeric callout"
+    },
+    {
+      "slot_id": "tension_reversal",
+      "role": "Explain why common intuition fails",
+      "required_logic_link": "BUT",
+      "target_duration_sec": [4.0, 8.0],
+      "shot_guidance": "Medium closeup with contrasting prop split"
+    },
+    {
+      "slot_id": "mechanism_metaphor",
+      "role": "Show the real mechanism via animated visual analogy, not lecture",
+      "required_logic_link": "VISUAL_METAPHOR",
+      "target_duration_sec": [8.0, 18.0],
+      "shot_guidance": "Cutaway animated metaphor with physical character interaction"
+    },
+    {
+      "slot_id": "primary_receipt",
+      "role": "Present concrete primary-source proof with onscreen citation",
+      "required_logic_link": "PRIMARY_RECEIPT",
+      "target_duration_sec": [5.0, 10.0],
+      "shot_guidance": "Highlight receipt card inside HUD safe-zone + micro-citation label"
+    },
+    {
+      "slot_id": "sharp_takeaway",
+      "role": "Close the open loop with an honest, non-generic takeaway",
+      "required_logic_link": "TAKEAWAY",
+      "target_duration_sec": [4.0, 8.0],
+      "shot_guidance": "Clean return to character closeup with decisive expression"
+    }
+  ]
+}

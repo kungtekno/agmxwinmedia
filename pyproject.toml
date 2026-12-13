@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mxwin-media"
+version = "0.1.0"
+description = "MXWIN Media — Autonomous Anti-Slop 2D Animation & Multimedia Growth Operating System"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+render = [
+    "Pillow>=10.0.0",
+    "numpy>=1.26.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["engine*", "pipelines*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

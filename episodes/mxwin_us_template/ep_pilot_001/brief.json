@@ -1,0 +1,34 @@
+{
+  "episode_id": "ep_pilot_001",
+  "brand_id": "mxwin_us_template",
+  "niche_cluster": "us_tax_filing_satire",
+  "outlier_score_ref": 4.8,
+  "target_formats": ["9:16", "16:9"],
+  "target_duration_sec": 28,
+  "intent_contract": {
+    "viewer_state_before": "American viewer tired of absurd annual tax filing fees and bureaucratic fine print.",
+    "core_promise_0_3s": "Expose the ridiculous guessing game behind filing taxes the government already calculated.",
+    "emotional_or_cognitive_shift": "Sharp laugh of shared recognition plus instant urge to share with friends during tax season.",
+    "payoff_proof": "Cutaway game-show wheel and $89 convenience-fee receipt deliver a crisp subversion callback to the opening line.",
+    "share_trigger": "Viewers send this to coworkers and family complaining about paying software just to submit a W-2.",
+    "comment_trigger": "Viewers reply with how much they got charged or compare US tax filing with other countries."
+  },
+  "evidence_cards": [
+    {
+      "source_id": "src_irs_w2",
+      "source_type": "official_filing",
+      "source_url": "https://www.irs.gov/forms-pubs/about-form-w-2",
+      "captured_date": "2026-12-12",
+      "specific_fact_or_observation": "US employers file Form W-2 wage and tax withholding data directly to the SSA and IRS.",
+      "citation_label": "Source: IRS Form W-2 Rules"
+    },
+    {
+      "source_id": "src_us_fee_friction",
+      "source_type": "us_community_friction",
+      "source_url": "https://www.reddit.com/r/mildlyinfuriating/",
+      "captured_date": "2026-12-11",
+      "specific_fact_or_observation": "Everyday taxpayers routinely pay $89+ software upsells just to copy numbers the agency already holds.",
+      "citation_label": "US Taxpayer Fee Friction"
+    }
+  ]
+}

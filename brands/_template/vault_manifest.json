@@ -1,0 +1,17 @@
+{
+  "brand_id": "mxwin_us_template",
+  "vault_version": "1.0.0",
+  "drive_root": "gdrive:MXWIN_Media/01_Brand_Vault/mxwin_us_template",
+  "assets": [
+    {
+      "asset_id": "bg/office_counter_day",
+      "category": "bg_layer",
+      "drive_file_id": "PENDING_VAULT_UPLOAD_001",
+      "relative_path": "bg_hd_layers/office_counter_day.svg",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "license_id": "LIC-MXWIN-ORIGINAL-001",
+      "license_proof_ref": "internal_clean_room_work_for_hire",
+      "size_bytes": 0
+    }
+  ]
+}

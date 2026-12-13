@@ -1,0 +1,36 @@
+{
+  "episode_id": "ep_pilot_001",
+  "candidates": [
+    {
+      "pitch_id": "pitch_01_guessing_game",
+      "angle_summary": "Deadpan government audit clerk treats filing a simple W-2 like a high-stakes guessing game with a game-show cutaway and $89 convenience-fee payoff.",
+      "hook_0_3s": "We already know the exact dollar amount you owe us.",
+      "escalation_chain": [
+        "Therefore Marv happily asks them to just text him the bill.",
+        "But Agent Vance deadpans that Marv must guess it or face penalties.",
+        "Therefore cutaway literalizes the process as a Wheel of Guesswork + $89 fee receipt."
+      ],
+      "payoff_line": "Relax! For eighty-nine bucks, an app will guess it for you.",
+      "critic_verdict": "SELECTED",
+      "critic_reason": "Sharp observational specificity, strict But/Therefore escalation, strong visual cutaway, and high US share currency."
+    },
+    {
+      "pitch_id": "pitch_02_generic_tips",
+      "angle_summary": "A narrator lists five generic tips to save money during tax season with charts.",
+      "hook_0_3s": "Here are five tips to save on taxes.",
+      "escalation_chain": ["Tip one keep receipts", "Tip two file early"],
+      "payoff_line": "Follow for more financial tips.",
+      "critic_verdict": "KILLED",
+      "critic_reason": "Generic listicle slop; zero comedic escalation or distinct point of view."
+    },
+    {
+      "pitch_id": "pitch_03_angry_rant",
+      "angle_summary": "Single character yelling into camera about taxes being too high for 30 seconds.",
+      "hook_0_3s": "Taxes are way too high this year!",
+      "escalation_chain": ["And then groceries cost more", "And then rent went up"],
+      "payoff_line": "Everything is expensive.",
+      "critic_verdict": "KILLED",
+      "critic_reason": "Fails But/Therefore causality (uses 'and then'), visually static talking-head radio."
+    }
+  ]
+}

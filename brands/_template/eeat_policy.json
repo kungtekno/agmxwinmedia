@@ -1,0 +1,35 @@
+{
+  "policy_id": "mxwin_eeat_cleanroom_v1",
+  "min_evidence_cards_per_episode": 2,
+  "require_source_id_on_factual_claims": true,
+  "require_onscreen_citation_for_stats": true,
+  "require_hook_payoff_fulfillment": true,
+  "banned_ai_cliches": [
+    "in today's fast-paced world",
+    "let's dive in",
+    "game-changer",
+    "unlock the secrets",
+    "buckle up",
+    "it's important to note that",
+    "at the end of the day",
+    "delve into",
+    "navigating the landscape",
+    "without further ado"
+  ],
+  "clean_room_ip_denylist": [
+    "family guy",
+    "peter griffin",
+    "stewie griffin",
+    "brian griffin",
+    "lois griffin",
+    "simpsons",
+    "homer simpson",
+    "south park",
+    "rick and morty",
+    "disney",
+    "mickey mouse",
+    "looney tunes",
+    "spongebob"
+  ],
+  "min_structural_entropy_score": 0.35
+}

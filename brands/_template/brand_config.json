@@ -1,0 +1,25 @@
+{
+  "brand_id": "mxwin_us_template",
+  "display_name": "MXWIN US Comedy Template",
+  "target_market": "US",
+  "language": "en-US",
+  "publish_mode": "owner_approval",
+  "calibration_episodes_required": 12,
+  "style_pack_ref": "brands/_template/style_pack.json",
+  "narrative_pack_ref": "brands/_template/narrative_pack_comedy_us.json",
+  "eeat_policy_ref": "brands/_template/eeat_policy.json",
+  "character_bible_ref": "brands/_template/character_bible.json",
+  "vault_manifest_ref": "brands/_template/vault_manifest.json",
+  "budget": {
+    "max_episode_usd": 5.0,
+    "max_monthly_usd": 150.0
+  },
+  "monetization": {
+    "primary_channels": ["facebook", "instagram", "youtube", "tiktok"],
+    "vertical_role": "US audience acquisition, high share velocity, brand IP recall",
+    "horizontal_role": "High-RPM long-form YouTube Partner Program & Facebook Content Monetization",
+    "additional_streams": ["brand_sponsors", "affiliate_tools", "digital_products"],
+    "target_monthly_usd": 5000.0,
+    "target_horizon_months": 6
+  }
+}

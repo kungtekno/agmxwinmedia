@@ -1,0 +1,37 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# Local ephemeral scratch, render artifacts & LRU cache (never commit heavy media to Git)
+scratch/
+cache/
+tmp/
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg
+*.jpeg
+*.webp
+!tests/fixtures/**
+
+# Local runtime state & ledger (keep templates, ignore live DBs/locks)
+ledger/*.db
+ledger/*.db-wal
+ledger/*.db-shm
+ledger/*.jsonl
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.DS_Store

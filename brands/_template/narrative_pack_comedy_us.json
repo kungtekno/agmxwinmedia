@@ -1,0 +1,54 @@
+{
+  "narrative_pack_id": "comedy_sitcom_us",
+  "niche": "US Observational Comedy & Satire",
+  "framework_name": "UCB Game of the Scene + Rule of Three + But/Therefore Causality",
+  "max_visual_interrupt_sec_9x16": 3.5,
+  "max_visual_interrupt_sec_16x9": 6.5,
+  "require_but_therefore_causality": true,
+  "require_animatic_silent_watch_test": true,
+  "require_animatic_audio_only_test": true,
+  "beats": [
+    {
+      "slot_id": "hook_premise",
+      "role": "Drop in media res into hyper-specific US friction or absurd premise",
+      "required_logic_link": "IN_MEDIA_RES",
+      "target_duration_sec": [2.0, 4.0],
+      "shot_guidance": "Medium two-shot (16:9) / speaker focus (9:16), crisp silhouette and immediate prop cue"
+    },
+    {
+      "slot_id": "escalation_1",
+      "role": "Reasonable reaction or first logical step",
+      "required_logic_link": "THEREFORE",
+      "target_duration_sec": [3.0, 6.0],
+      "shot_guidance": "Medium closeup with expressive hand gesture from pose bank"
+    },
+    {
+      "slot_id": "twist_game_established",
+      "role": "Introduce the absurd rule / core comedic twist",
+      "required_logic_link": "BUT",
+      "target_duration_sec": [3.5, 7.0],
+      "shot_guidance": "Tight closeup on deadpan speaker"
+    },
+    {
+      "slot_id": "comedy_pause",
+      "role": "Silent deadpan beat letting the absurdity land",
+      "required_logic_link": "TIMING_BEAT",
+      "target_duration_sec": [0.3, 0.7],
+      "shot_guidance": "Extreme closeup slow blink + subtle SFX beat"
+    },
+    {
+      "slot_id": "heightening_cutaway",
+      "role": "Literalize or heighten the premise to peak absurdity",
+      "required_logic_link": "THEREFORE",
+      "target_duration_sec": [6.0, 14.0],
+      "shot_guidance": "Cutaway wide shot with animated literal prop metaphor"
+    },
+    {
+      "slot_id": "punchline_callback",
+      "role": "Subvert expectation, fulfill Viewer Intent Contract, loop cleanly",
+      "required_logic_link": "SUBVERSION_CALLBACK",
+      "target_duration_sec": [4.0, 9.0],
+      "shot_guidance": "Snap closeup + smear transition into final reaction hold"
+    }
+  ]
+}

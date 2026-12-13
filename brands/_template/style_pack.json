@@ -1,0 +1,43 @@
+{
+  "style_pack_id": "clean_room_tv_ink_01",
+  "version": "1.0.0",
+  "clean_room_statement": "Original clean-room 2D vector ink-and-cel style inspired by mid-century UPA timing and modern prime-time TV comedy line clarity. Contains zero copied character likenesses, proportions, palettes, or copyrighted assets.",
+  "stroke": {
+    "outer_silhouette_px": 3.5,
+    "inner_detail_px": 1.8,
+    "wrinkle_crease_px": 1.0,
+    "corner_join": "round",
+    "pressure_taper": 0.35
+  },
+  "line_boil": {
+    "enabled": true,
+    "cadence_frames": 2,
+    "amplitude_px": 0.75,
+    "noise_frequency": 0.12,
+    "deterministic_seed_mode": "episode_frame"
+  },
+  "shading": {
+    "mode": "cel_one_step",
+    "shadow_offset_px": [4.0, 4.0],
+    "shadow_opacity": 0.22,
+    "paper_grain_opacity": 0.04
+  },
+  "timing": {
+    "fps": 24,
+    "default_cadence": "on_2s",
+    "viseme_lead_frames": 2,
+    "blink_interval_sec": [2.8, 5.2],
+    "comedy_pause_sec": [0.3, 0.6],
+    "overshoot_ratio": 1.08
+  },
+  "palette_hex": {
+    "ink_primary": "#18181B",
+    "bg_warm_day": "#F4EFE6",
+    "bg_cool_office": "#DCE4EC",
+    "accent_alert": "#D93829",
+    "accent_highlight": "#F2B705",
+    "skin_neutral_a": "#E8B89A",
+    "skin_neutral_b": "#8D5A3C"
+  },
+  "delta_e_tolerance": 3.5
+}

@@ -1,0 +1,69 @@
+{
+  "episode_id": "ep_pilot_001",
+  "brand_id": "mxwin_us_template",
+  "winning_pitch_id": "pitch_01_guessing_game",
+  "narrative_pack_id": "comedy_sitcom_us",
+  "critic_approved": true,
+  "beats": [
+    {
+      "beat_id": "b1_hook_premise",
+      "slot_id": "hook_premise",
+      "logic_link": "IN_MEDIA_RES",
+      "speaker_id": "char_vance",
+      "dialogue": "Good news. Your employer sent us your W-2, so we know the exact dollar amount you owe.",
+      "has_factual_claim": true,
+      "source_ids": ["src_irs_w2"],
+      "pause_after_sec": 0.15
+    },
+    {
+      "beat_id": "b2_escalation_1",
+      "slot_id": "escalation_1",
+      "logic_link": "THEREFORE",
+      "speaker_id": "char_marv",
+      "dialogue": "Oh awesome! So you can just text me the bill and we are done?",
+      "has_factual_claim": false,
+      "source_ids": [],
+      "pause_after_sec": 0.15
+    },
+    {
+      "beat_id": "b3_twist_rule",
+      "slot_id": "twist_game_established",
+      "logic_link": "BUT",
+      "speaker_id": "char_vance",
+      "dialogue": "No. You have to guess the number yourself. And if you guess wrong, we penalize you.",
+      "has_factual_claim": false,
+      "source_ids": [],
+      "pause_after_sec": 0.10
+    },
+    {
+      "beat_id": "b4_comedy_pause",
+      "slot_id": "comedy_pause",
+      "logic_link": "TIMING_BEAT",
+      "speaker_id": null,
+      "dialogue": "",
+      "has_factual_claim": false,
+      "source_ids": [],
+      "pause_after_sec": 0.95
+    },
+    {
+      "beat_id": "b5_cutaway_wheel",
+      "slot_id": "heightening_cutaway",
+      "logic_link": "THEREFORE",
+      "speaker_id": "char_marv",
+      "dialogue": "Wait, so every April is basically a legally binding game show where I spin for an audit?",
+      "has_factual_claim": false,
+      "source_ids": [],
+      "pause_after_sec": 0.15
+    },
+    {
+      "beat_id": "b6_receipt_payoff",
+      "slot_id": "punchline_callback",
+      "logic_link": "SUBVERSION_CALLBACK",
+      "speaker_id": "char_vance",
+      "dialogue": "Relax! For eighty-nine dollars, a private app will copy your W-2 and guess it for you.",
+      "has_factual_claim": true,
+      "source_ids": ["src_us_fee_friction"],
+      "pause_after_sec": 0.45
+    }
+  ]
+}

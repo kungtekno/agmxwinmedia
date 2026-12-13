@@ -1,0 +1,44 @@
+{
+  "brand_id": "mxwin_us_template",
+  "version": "1.0.0",
+  "characters": [
+    {
+      "character_id": "char_skeptic",
+      "display_name": "Marv",
+      "archetype_worldview": "Dry, hyper-observant everyday American who notices absurd fine print immediately",
+      "voice_provider": "licensed_tts_provider",
+      "voice_seed_id": "mxwin_original_voice_marv_v1",
+      "voice_license_id": "LIC-VOICE-COMMERCIAL-001",
+      "head_to_body_ratio": 0.32,
+      "canonical_angles": ["front", "3/4_left", "3/4_right", "profile_left", "profile_right"],
+      "viseme_set": ["A", "B", "C", "D", "E", "F", "G", "H", "X", "A_angry", "D_shock"],
+      "expression_set": [
+        "neutral",
+        "deadpan_half_lidded",
+        "wide_shock",
+        "squint_suspicious",
+        "smug_smirk",
+        "blink_half",
+        "blink_closed",
+        "exhausted"
+      ],
+      "pose_bank_ids": [
+        "stand_neutral",
+        "hands_on_hips",
+        "point_accuse",
+        "hands_open_plead",
+        "slumped_defeated",
+        "lean_in_intense",
+        "hold_document",
+        "double_take_recoil"
+      ],
+      "smear_frame_ids": ["smear_head_snap_lr", "smear_arm_point_fast"],
+      "signature_palette_hex": {
+        "skin": "#E8B89A",
+        "shirt": "#2E5EAA",
+        "pants": "#36393F",
+        "hair": "#3B281E"
+      }
+    }
+  ]
+}
