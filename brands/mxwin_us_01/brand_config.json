@@ -1,0 +1,25 @@
+{
+  "brand_id": "mxwin_us_01",
+  "display_name": "MXWIN US — Money, Work & Everyday Bureaucracy Satire",
+  "target_market": "US",
+  "language": "en-US",
+  "publish_mode": "owner_approval",
+  "calibration_episodes_required": 12,
+  "style_pack_ref": "brands/mxwin_us_01/style_pack.json",
+  "narrative_pack_ref": "brands/mxwin_us_01/narrative_pack.json",
+  "eeat_policy_ref": "brands/mxwin_us_01/eeat_policy.json",
+  "character_bible_ref": "brands/mxwin_us_01/character_bible.json",
+  "vault_manifest_ref": "brands/mxwin_us_01/vault_manifest.json",
+  "budget": {
+    "max_episode_usd": 2.0,
+    "max_monthly_usd": 50.0
+  },
+  "monetization": {
+    "primary_channels": ["facebook", "instagram", "youtube", "tiktok"],
+    "vertical_role": "US audience acquisition & high share velocity (target >=8-15 shares/1k) via Reels/Shorts/TikTok",
+    "horizontal_role": "High-RPM US Finance/Workplace 16:9 YouTube YPP & Facebook Content Monetization (~$8-$13 RPM)",
+    "additional_streams": ["fintech_saas_sponsors", "affiliate_tools"],
+    "target_monthly_usd": 5000.0,
+    "target_horizon_months": 6
+  }
+}

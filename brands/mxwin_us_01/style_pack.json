@@ -1,0 +1,44 @@
+{
+  "style_pack_id": "mxwin_us_01_ink_v1",
+  "version": "1.0.0",
+  "clean_room_statement": "Original clean-room 2D broadcast TV comedy ink-and-cel style developed for MXWIN Media Brand #1. Features variable-width dark charcoal outlines, subtle 2s Grease-Pencil line boil, 1-step flat cel shading, and warm studio backgrounds. Zero copied IP or likenesses.",
+  "stroke": {
+    "outer_silhouette_px": 3.5,
+    "inner_detail_px": 1.8,
+    "wrinkle_crease_px": 1.0,
+    "corner_join": "round",
+    "pressure_taper": 0.35
+  },
+  "line_boil": {
+    "enabled": true,
+    "cadence_frames": 2,
+    "amplitude_px": 0.7,
+    "noise_frequency": 0.12,
+    "deterministic_seed_mode": "episode_frame"
+  },
+  "shading": {
+    "mode": "cel_one_step",
+    "shadow_offset_px": [4.0, 4.0],
+    "shadow_opacity": 0.22,
+    "paper_grain_opacity": 0.03
+  },
+  "timing": {
+    "fps": 24,
+    "default_cadence": "on_2s",
+    "viseme_lead_frames": 2,
+    "blink_interval_sec": [2.8, 5.0],
+    "comedy_pause_sec": [0.35, 0.75],
+    "overshoot_ratio": 1.08
+  },
+  "palette_hex": {
+    "ink_primary": "#18181B",
+    "studio_cream": "#F7F4EC",
+    "office_wall": "#DCE4DC",
+    "marv_sweater": "#2E5EAA",
+    "vance_suit": "#38414C",
+    "vance_tie": "#556B2F",
+    "accent_alert": "#D93829",
+    "accent_gold": "#F2B705"
+  },
+  "delta_e_tolerance": 3.5
+}

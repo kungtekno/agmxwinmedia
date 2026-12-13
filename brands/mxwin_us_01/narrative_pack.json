@@ -1,0 +1,54 @@
+{
+  "narrative_pack_id": "us_money_work_satire_v1",
+  "niche": "US Money, Work & Everyday Bureaucracy Satire",
+  "framework_name": "UCB Game of the Scene + Rule of Three + But/Therefore + E-E-A-T Receipt Callback",
+  "max_visual_interrupt_sec_9x16": 3.5,
+  "max_visual_interrupt_sec_16x9": 6.5,
+  "require_but_therefore_causality": true,
+  "require_animatic_silent_watch_test": true,
+  "require_animatic_audio_only_test": true,
+  "beats": [
+    {
+      "slot_id": "hook_premise",
+      "role": "In-media-res opening rooted in fresh US financial/workplace friction (Reddit/IRS/BLS evidence)",
+      "required_logic_link": "IN_MEDIA_RES",
+      "target_duration_sec": [2.0, 4.5],
+      "shot_guidance": "16:9 two-shot establishing counter/office; 9:16 dynamic focus on speaker with prop cue"
+    },
+    {
+      "slot_id": "reasonable_escalation",
+      "role": "Everyday American (Marv) responds with normal common sense",
+      "required_logic_link": "THEREFORE",
+      "target_duration_sec": [3.0, 6.0],
+      "shot_guidance": "Medium closeup with expressive hand gesture and crisp silhouette"
+    },
+    {
+      "slot_id": "bureaucratic_twist",
+      "role": "Authority figure (Agent Vance / HR) reveals the absurd real-world rule or hidden fee",
+      "required_logic_link": "BUT",
+      "target_duration_sec": [3.5, 7.0],
+      "shot_guidance": "Tight deadpan closeup leaning in with half-lidded eyes"
+    },
+    {
+      "slot_id": "comedy_pause",
+      "role": "Silent deadpan reaction hold letting the absurdity sink in",
+      "required_logic_link": "TIMING_BEAT",
+      "target_duration_sec": [0.4, 0.9],
+      "shot_guidance": "Extreme closeup wide-shock blink + subtle comic SFX"
+    },
+    {
+      "slot_id": "visual_literalization",
+      "role": "Cutaway or visual metaphor exaggerating the real economic/corporate trap",
+      "required_logic_link": "VISUAL_METAPHOR",
+      "target_duration_sec": [5.0, 14.0],
+      "shot_guidance": "Full-bleed cutaway prop/stage with animated motion and zero letterbox bars"
+    },
+    {
+      "slot_id": "receipt_punchline_callback",
+      "role": "Deliver real E-E-A-T receipt/number + sharp satirical punchline that fulfills Viewer Intent Contract",
+      "required_logic_link": "SUBVERSION_CALLBACK",
+      "target_duration_sec": [4.0, 9.0],
+      "shot_guidance": "Snap closeup or stamped receipt card + micro-citation inside HUD safe-zone"
+    }
+  ]
+}

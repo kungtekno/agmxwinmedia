@@ -1,0 +1,82 @@
+{
+  "brand_id": "mxwin_us_01",
+  "version": "1.0.0",
+  "characters": [
+    {
+      "character_id": "char_marv",
+      "display_name": "Marv",
+      "archetype_worldview": "Relatable 32-year-old everyday American worker who follows the rules and keeps discovering absurd hidden fees and corporate logic.",
+      "voice_provider": "smoke_espeak_or_treg_tts",
+      "voice_seed_id": "mxwin_us_01_marv_v1",
+      "voice_license_id": "LIC-VOICE-COMMERCIAL-MARV-001",
+      "head_to_body_ratio": 0.28,
+      "canonical_angles": ["front", "3/4_left", "3/4_right", "profile_left", "profile_right"],
+      "viseme_set": ["X", "A", "B", "C", "D", "E", "F", "G", "H"],
+      "expression_set": [
+        "neutral",
+        "deadpan",
+        "wide_shock",
+        "suspicious",
+        "smug",
+        "relieved",
+        "exhausted",
+        "blink"
+      ],
+      "pose_bank_ids": [
+        "stand_neutral",
+        "hands_open_plead",
+        "point_accuse",
+        "double_take_recoil",
+        "holding_document",
+        "slumped_defeated",
+        "lean_in_question",
+        "desk_sit_neutral"
+      ],
+      "smear_frame_ids": ["smear_head_turn_fast", "smear_arm_point_fast"],
+      "signature_palette_hex": {
+        "skin": "#F2C6A0",
+        "hair": "#6B4226",
+        "sweater": "#2E5EAA",
+        "collar": "#F4F6F8",
+        "pants": "#36393F"
+      }
+    },
+    {
+      "character_id": "char_vance",
+      "display_name": "Agent Vance (HR / Policy Clerk)",
+      "archetype_worldview": "Tall, relentlessly polite, deadpan corporate/bureaucratic official who explains completely insane policies with a serene smile.",
+      "voice_provider": "smoke_espeak_or_treg_tts",
+      "voice_seed_id": "mxwin_us_01_vance_v1",
+      "voice_license_id": "LIC-VOICE-COMMERCIAL-VANCE-001",
+      "head_to_body_ratio": 0.25,
+      "canonical_angles": ["front", "3/4_left", "3/4_right", "profile_left", "profile_right"],
+      "viseme_set": ["X", "A", "B", "C", "D", "E", "F", "G", "H"],
+      "expression_set": [
+        "neutral",
+        "smug_smirk",
+        "deadpan_half_lidded",
+        "polite_corporate_smile",
+        "squint_policy_check",
+        "blink"
+      ],
+      "pose_bank_ids": [
+        "stand_neutral",
+        "hold_secret_folder",
+        "lean_in_intense",
+        "point_fine_print",
+        "arms_crossed_polite",
+        "stamp_slam_desk",
+        "shrug_policy",
+        "check_clipboard"
+      ],
+      "smear_frame_ids": ["smear_stamp_slam", "smear_head_snap_lr"],
+      "signature_palette_hex": {
+        "skin": "#F0C7A8",
+        "hair": "#2D2926",
+        "suit": "#38414C",
+        "shirt": "#F8FAFC",
+        "tie": "#556B2F"
+      }
+    }
+  ]
+}

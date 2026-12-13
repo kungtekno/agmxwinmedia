@@ -1,0 +1,30 @@
+# Stateless MXWIN Media 2D Animation Renderer for Cloud Burst (Cloud Run Jobs / Fly / Modal)
+# Runs identically to Mac mini local execution; streams raw frames directly into FFmpeg (zero temp PNGs).
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    MXWIN_WORKER_ID=cloud_burst_worker
+
+RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    espeak-ng \
+    libcairo2-dev \
+    pkg-config \
+    gcc \
+    fonts-dejavu-core \
+    rclone \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY pyproject.toml README.md AGENTS.md ./
+COPY engine ./engine
+COPY pipelines ./pipelines
+COPY brands ./brands
+COPY .agents ./.agents
+
+RUN pip install --no-cache-dir -e "." pycairo numpy Pillow
+
+ENTRYPOINT ["python3"]
+CMD ["pipelines/run_pilot_smoke.py"]
